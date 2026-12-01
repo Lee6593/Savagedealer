@@ -1,6 +1,13 @@
-import {notFound} from "next/navigation";
 import Link from "next/link";
-import {getProduct,products,money} from "@/lib/products";
-import AddToCart from "@/components/AddToCart";
-export function generateStaticParams(){return products.map(p=>({slug:p.slug}));}
-export default async function ProductPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getProduct(slug);if(!p)notFound();return <main className="detail-page"><Link href="/#shop" className="back-link">← Back to collection</Link><div className="detail-grid"><div className="detail-art"><span className="art-glow"/><span className="detail-symbol">✦</span><small>HOLO VAULT / COLLECTOR SERIES</small></div><div className="detail-copy"><p className="eyebrow">{p.game} · {p.category}</p><h1>{p.name}</h1><div className="detail-price">{money(p.price)}</div><p>{p.description}</p><p className="condition">Condition: <b>{p.condition}</b></p><p className={p.stock>0?"in-stock":"out-stock"}>{p.stock>0?`${p.stock} available`:"Currently sold out"}</p><AddToCart id={p.id} disabled={p.stock===0}/><p className="fine-print">Please review product condition, language, edition and photos before purchase. Replace this demo content with verified listing information.</p></div></div></main>}
+
+export default function CartPage() {
+  return (
+    <div className="p-10">
+      <h1 className="text-3xl font-bold mb-4">Your Shopping Cart</h1>
+      <p>Your cart is currently empty (or we need to add the logic here!).</p>
+      <Link href="/" className="text-blue-500 underline mt-4 block">
+        Go back to shop
+      </Link>
+    </div>
+  );
+}
