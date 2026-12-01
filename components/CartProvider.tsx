@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 type Product = {
   id: string;
   name: string;
-  price: number; // Stored in cents (e.g., $49.99 = 4999)
+  price: number;
   image?: string;
   slug: string;
 };
@@ -27,7 +27,6 @@ const CartContext = createContext<CartValue | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartLine[]>([]);
 
-  // Load cart from browser memory on first load
   useEffect(() => {
     try {
       const saved = localStorage.getItem("holo-vault-cart");
@@ -35,7 +34,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, []);
 
-  // Save cart to browser memory whenever it changes
   useEffect(() => {
     localStorage.setItem("holo-vault-cart", JSON.stringify(items));
   }, [items]);
